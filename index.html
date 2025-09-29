@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מערכת ניהול דוחות חניה - עיריית נהריה</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=50&h=50&fit=crop" alt="לוגו עיריית נהריה" class="logo">
+                <div class="title-section">
+                    <h1 class="main-title">עיריית נהריה</h1>
+                    <p class="subtitle">מערכת ניהול דוחות חניה</p>
+                </div>
+            </div>
+            <div class="user-section">
+                <div class="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="user-profile">
+                    <img src="https://images.pexels.com/photos/3785079/pexels-photo-3785079.jpeg?auto=compress&cs=tinysrgb&w=40&h=40&fit=crop" alt="פרופיל משתמש" class="user-avatar">
+                    <span class="user-name">יוסי כהן</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="sidebar">
+        <ul class="nav-menu">
+            <li class="nav-item active">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>דשבורד</span>
+            </li>
+            <li class="nav-item">
+                <i class="fas fa-car"></i>
+                <span>דוחות חניה</span>
+            </li>
+            <li class="nav-item">
+                <i class="fas fa-gavel"></i>
+                <span>ערעורים</span>
+            </li>
+            <li class="nav-item">
+                <i class="fas fa-chart-bar"></i>
+                <span>דוחות</span>
+            </li>
+            <li class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>הגדרות</span>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Stats Cards -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card stat-card--total">
+                    <div class="stat-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number">1,247</h3>
+                        <p class="stat-label">סה"כ דוחות</p>
+                        <span class="stat-change positive">+12% מהחודש הקודם</span>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-card--approved">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number">892</h3>
+                        <p class="stat-label">מאושרים</p>
+                        <span class="stat-change positive">+8% מהחודש הקודם</span>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-card--pending">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number">234</h3>
+                        <p class="stat-label">נתונים לדיון</p>
+                        <span class="stat-change neutral">ללא שינוי</span>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-card--rejected">
+                    <div class="stat-icon">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number">121</h3>
+                        <p class="stat-label">אין סיכוי לערעור</p>
+                        <span class="stat-change negative">-5% מהחודש הקודם</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters -->
+        <section class="filters-section">
+            <div class="filters-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="חיפוש לפי מספר רכב או מספר דוח...">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-status="all">הכל</button>
+                    <button class="filter-btn" data-status="approved">מאושר</button>
+                    <button class="filter-btn" data-status="pending">נתון לדיון</button>
+                    <button class="filter-btn" data-status="rejected">אין סיכוי לערעור</button>
+                </div>
+                <button class="add-btn">
+                    <i class="fas fa-plus"></i>
+                    דוח חדש
+                </button>
+            </div>
+        </section>
+
+        <!-- Data Table -->
+        <section class="table-section">
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>דוחות חניה וערעורים</h2>
+                    <div class="table-actions">
+                        <button class="action-btn">
+                            <i class="fas fa-download"></i>
+                            ייצוא
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-filter"></i>
+                            מסננים
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="table-wrapper">
+                    <table class="data-table" id="parkingTable">
+                        <thead>
+                            <tr>
+                                <th class="sortable" data-sort="reportNumber">
+                                    <span>מספר דוח</span>
+                                    <i class="fas fa-sort"></i>
+                                </th>
+                                <th class="sortable" data-sort="vehicleNumber">
+                                    <span>מספר רכב</span>
+                                    <i class="fas fa-sort"></i>
+                                </th>
+                                <th>פרטי רכב</th>
+                                <th class="sortable" data-sort="location">
+                                    <span>מיקום</span>
+                                    <i class="fas fa-sort"></i>
+                                </th>
+                                <th class="sortable" data-sort="originalFine">
+                                    <span>קנס מקורי</span>
+                                    <i class="fas fa-sort"></i>
+                                </th>
+                                <th class="sortable" data-sort="appealAmount">
+                                    <span>סכום ערעור</span>
+                                    <i class="fas fa-sort"></i>
+                                </th>
+                                <th class="sortable" data-sort="status">
+                                    <span>סטטוס</span>
+                                    <i class="fas fa-sort"></i>
+                                </th>
+                                <th class="sortable" data-sort="date">
+                                    <span>תאריך</span>
+                                    <i class="fas fa-sort"></i>
+                                </th>
+                                <th>פעולות</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Report Details -->
+    <div class="modal" id="reportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>פרטי דוח חניה</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

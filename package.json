@@ -1,0 +1,13 @@
+{
+  "name": "nahariya-parking-dashboard",
+  "version": "1.0.0",
+  "description": "מערכת ניהול דוחות חניה וערעורים לעיריית נהריה",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
